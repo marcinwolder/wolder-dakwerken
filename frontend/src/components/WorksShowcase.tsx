@@ -7,7 +7,10 @@ import { CATEGORIES, type Category, firstWorkOf } from "../data/works";
 import BeforeAfter from "./BeforeAfter";
 
 // The 3D code (three.js) is a separate chunk. It loads only when this section scrolls into view.
-const HouseScene = lazy(() => import("./HouseScene"));
+// If the download fails, only the house is missing. Without the catch the whole section would disappear.
+const HouseScene = lazy(() =>
+    import("./HouseScene").catch(() => ({ default: () => null })),
+);
 
 /** Height of the scroll track for one category, in screen heights. */
 const STEP_HEIGHT = 0.5;

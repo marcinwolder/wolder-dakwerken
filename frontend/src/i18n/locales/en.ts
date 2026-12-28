@@ -57,6 +57,8 @@ const en: Dictionary = {
     "location.city": "City",
     "location.country": "Country",
 
+    "map.loadError":
+        "The map could not be opened. Try again or enter the address by hand.",
     "map.title": "Pin the building on the map",
     "map.hint": "Click on the map to drop a pin.",
     "map.error": "Could not fetch the address. Try picking another place.",
@@ -78,7 +80,6 @@ const en: Dictionary = {
     "summary.email": "Email",
     "summary.preferred": "Preferred contact",
     "summary.repair": "Type of repair",
-    "summary.additional": "Additional information",
     "summary.location": "Building location",
 
     "error.required": "This field is required",

@@ -57,6 +57,8 @@ const de: Dictionary = {
     "location.city": "Ort",
     "location.country": "Land",
 
+    "map.loadError":
+        "Die Karte konnte nicht geöffnet werden. Versuche es erneut oder gib die Adresse selbst ein.",
     "map.title": "Gebäude auf der Karte markieren",
     "map.hint": "Klicke auf die Karte, um eine Markierung zu setzen.",
     "map.error":
@@ -79,7 +81,6 @@ const de: Dictionary = {
     "summary.email": "E-Mail",
     "summary.preferred": "Bevorzugter Kontakt",
     "summary.repair": "Art der Reparatur",
-    "summary.additional": "Zusätzliche Informationen",
     "summary.location": "Standort des Gebäudes",
 
     "error.required": "Dieses Feld ist erforderlich",

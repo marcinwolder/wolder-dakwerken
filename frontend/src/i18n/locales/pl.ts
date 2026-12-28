@@ -55,6 +55,8 @@ const pl = {
     "location.city": "Miejscowość",
     "location.country": "Kraj",
 
+    "map.loadError":
+        "Nie udało się otworzyć mapy. Spróbuj ponownie lub wpisz adres ręcznie.",
     "map.title": "Wskaż budynek na mapie",
     "map.hint": "Kliknij na mapie, aby postawić pineskę.",
     "map.error": "Nie udało się pobrać adresu. Spróbuj wskazać inne miejsce.",
@@ -76,7 +78,6 @@ const pl = {
     "summary.email": "Email",
     "summary.preferred": "Preferowany kontakt",
     "summary.repair": "Rodzaj naprawy",
-    "summary.additional": "Dodatkowe informacje",
     "summary.location": "Lokalizacja budynku",
 
     "error.required": "Pole jest wymagane",

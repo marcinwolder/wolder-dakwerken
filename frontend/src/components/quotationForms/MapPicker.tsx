@@ -2,8 +2,6 @@ import 'leaflet/dist/leaflet.css';
 
 import L from 'leaflet';
 import { useEffect, useRef, useState } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import { FaMapMarkerAlt } from 'react-icons/fa';
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 
 import { useTranslation } from '../../i18n';
@@ -34,10 +32,13 @@ const MODAL_BUTTON = "btn btn-lg h-auto min-h-14 py-3 px-3 leading-tight";
 
 type Coords = [number, number];
 
+// Leaflet needs the icon as HTML text. This is `FaMapMarkerAlt`, written out so that the browser
+// does not have to download `react-dom/server` for one icon.
+const PIN_SVG =
+    '<svg fill="#ed254e" viewBox="0 0 384 512" width="40" height="40" xmlns="http://www.w3.org/2000/svg"><path d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"/></svg>';
+
 const pinIcon = L.divIcon({
-    html: renderToStaticMarkup(
-        <FaMapMarkerAlt size={40} color="#ed254e" />,
-    ),
+    html: PIN_SVG,
     className: "bg-transparent border-0",
     iconSize: [40, 40],
     iconAnchor: [20, 40],

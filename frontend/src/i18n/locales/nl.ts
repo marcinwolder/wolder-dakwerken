@@ -57,6 +57,8 @@ const nl: Dictionary = {
     "location.city": "Plaats",
     "location.country": "Land",
 
+    "map.loadError":
+        "De kaart kon niet worden geopend. Probeer het opnieuw of vul het adres zelf in.",
     "map.title": "Markeer het gebouw op de kaart",
     "map.hint": "Klik op de kaart om een pin te plaatsen.",
     "map.error":
@@ -79,7 +81,6 @@ const nl: Dictionary = {
     "summary.email": "E-mail",
     "summary.preferred": "Voorkeur voor contact",
     "summary.repair": "Soort reparatie",
-    "summary.additional": "Aanvullende informatie",
     "summary.location": "Locatie van het gebouw",
 
     "error.required": "Dit veld is verplicht",
