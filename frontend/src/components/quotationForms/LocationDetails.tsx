@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { type ComponentProps, type ComponentType, useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { FaMapMarkerAlt } from 'react-icons/fa';
 
@@ -15,7 +15,8 @@ import { redirectToSection } from '../../quotationStore';
 import FormInput from '../FormInput';
 
 // Leaflet touches `window` on import, so the map is loaded only in the browser.
-const MapPicker = lazy(() => import('./MapPicker'));
+const loadMapPicker = () => import('./MapPicker').then((module) => module.default);
+type MapPickerProps = ComponentProps<Awaited<ReturnType<typeof loadMapPicker>>>;
 
 export default function LocationDetails() {
     const {
@@ -28,7 +29,9 @@ export default function LocationDetails() {
         setFocus,
         formState: { dirtyFields },
     } = useFormContext();
-    const [isMapOpen, setIsMapOpen] = useState(false);
+    // The loaded map while it is open. Null means closed.
+    const [MapPicker, setMapPicker] = useState<ComponentType<MapPickerProps> | null>(null);
+    const [mapStatus, setMapStatus] = useState<"idle" | "loading" | "error">("idle");
     const { t, language } = useTranslation();
     const country = watch('country') as AddressCountry;
     const countryNames = useMemo(
@@ -44,16 +47,39 @@ export default function LocationDetails() {
         }
     }, [language, dirtyFields.country, setValue]);
 
+    // The import fails when the connection drops or a new version was deployed in the meantime.
+    // `React.lazy` would then remove the whole form, together with the data typed so far.
+    const openMap = async () => {
+        setMapStatus("loading");
+        try {
+            const component = await loadMapPicker();
+            setMapPicker(() => component);
+            setMapStatus("idle");
+        } catch {
+            setMapStatus("error");
+        }
+    };
+
     return (
         <>
             <div className="flex flex-col mt-4">
                 <button
                     type="button"
                     className="btn btn-lg btn-outline border-primary w-full mb-2 font-bold"
-                    onClick={() => setIsMapOpen(true)}>
-                    <FaMapMarkerAlt />
+                    disabled={mapStatus === "loading"}
+                    onClick={openMap}>
+                    {mapStatus === "loading" ? (
+                        <span className="loading loading-spinner loading-sm" />
+                    ) : (
+                        <FaMapMarkerAlt />
+                    )}
                     {t("location.pickOnMap")}
                 </button>
+                {mapStatus === "error" && (
+                    <p role="alert" className="text-error mb-2">
+                        {t("map.loadError")}
+                    </p>
+                )}
                 <fieldset className="fieldset w-full">
                     <label className="label" htmlFor="country">
                         {t("location.country")}
@@ -104,22 +130,20 @@ export default function LocationDetails() {
                     />
                 </div>
             </div>
-            {isMapOpen && (
-                <Suspense fallback={null}>
-                    <MapPicker
-                        country={country}
-                        onClose={() => setIsMapOpen(false)}
-                        onSelect={(address) => {
-                            Object.entries(address).forEach(([key, value]) =>
-                                setValue(key, value, { shouldDirty: true }),
-                            );
-                            clearErrors(['streetName', 'zipCode', 'city']);
-                            setIsMapOpen(false);
-                            // The map cannot know the apartment number, so prompt for it.
-                            setFocus('apartmentNumber');
-                        }}
-                    />
-                </Suspense>
+            {MapPicker && (
+                <MapPicker
+                    country={country}
+                    onClose={() => setMapPicker(null)}
+                    onSelect={(address) => {
+                        Object.entries(address).forEach(([key, value]) =>
+                            setValue(key, value, { shouldDirty: true }),
+                        );
+                        clearErrors(['streetName', 'zipCode', 'city']);
+                        setMapPicker(null);
+                        // The map cannot know the apartment number, so prompt for it.
+                        setFocus('apartmentNumber');
+                    }}
+                />
             )}
             <div className="sticky-footer" onMouseDown={keepInputFocus}>
                 <div className="divider" />

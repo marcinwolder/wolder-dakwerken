@@ -56,7 +56,7 @@
 :root {
     --radius-selector: 1rem;
     --radius-field: 0.75rem;
-    --radius-box: 1.5rem;
+    --radius-box: 0.75rem;
     --border: 2px;
 }
 

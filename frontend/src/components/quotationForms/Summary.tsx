@@ -11,7 +11,7 @@ import {
 } from 'react-icons/bs';
 
 import { useTranslation } from '../../i18n';
-import { keepInputFocus } from '../../lib/utils';
+import { keepInputFocus, truncate } from '../../lib/utils';
 import { redirectToSection } from '../../quotationStore';
 import { REPAIR_OPTIONS } from './repairOptions';
 
@@ -58,6 +58,9 @@ function Field(props: { label: string; children: ReactNode }) {
     );
 }
 
+/** Limit for the picked services and the message together. The form data keeps the full message. */
+const REPAIR_TEXT_MAX_LENGTH = 200;
+
 const CONTACT_METHODS = [
     { name: "contactWhatsapp", label: "WhatsApp", icon: <BsWhatsapp /> },
     { name: "contactEmail", label: "Email", icon: <BsEnvelopeAt /> },
@@ -68,7 +71,12 @@ export default function Summary() {
     const { getValues } = useFormContext();
     const { t, language } = useTranslation();
 
-    const repairs = REPAIR_OPTIONS.filter((o) => getValues(o.name));
+    const repairText = [
+        ...REPAIR_OPTIONS.filter((o) => getValues(o.name)).map((o) => t(o.label)),
+        getValues("additionalInfo")?.trim(),
+    ]
+        .filter(Boolean)
+        .join(", ");
     const contactMethods = CONTACT_METHODS.filter((m) => getValues(m.name));
 
     return (
@@ -96,22 +104,7 @@ export default function Summary() {
                     </dl>
                 </SummaryCard>
                 <SummaryCard icon={<BsTools />} title={t("summary.repair")} step={2}>
-                    <ul className="flex flex-wrap gap-2">
-                        {repairs.map((r) => (
-                            <li
-                                key={r.name}
-                                className="badge badge-outline badge-lg h-auto py-1">
-                                {t(r.label)}
-                            </li>
-                        ))}
-                    </ul>
-                    {getValues("additionalInfo") && (
-                        <Field label={t("summary.additional")}>
-                            <span className="whitespace-pre-wrap">
-                                {getValues("additionalInfo")}
-                            </span>
-                        </Field>
-                    )}
+                    <p className="font-medium break-words">{truncate(repairText, REPAIR_TEXT_MAX_LENGTH)}</p>
                 </SummaryCard>
                 <SummaryCard
                     icon={<BsGeoAlt />}

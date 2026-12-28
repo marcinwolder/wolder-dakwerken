@@ -1,6 +1,10 @@
 ---
 import Logo from "../assets/logo_shrink.png";
+import BackToTop from "../components/BackToTop";
+import FeaturedWork from "../components/FeaturedWork";
 import LandingContent from "../components/LandingContent";
+import WorksGallery from "../components/WorksGallery";
+import WorksShowcase from "../components/WorksShowcase";
 import type { Language } from "../i18n";
 
 const { lang } = Astro.props as { lang: Language };
@@ -15,21 +19,13 @@ const { lang } = Astro.props as { lang: Language };
 </div>
 <div class="lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:mt-12">
 <LandingContent client:load lang={lang} />
-<div class="flex flex-col items-center mx-8 mb-8 lg:mx-0 lg:mb-0">
-    <figure class="diff aspect-video" tabindex="0">
-        <div class="diff-item-1" role="img" tabindex="0">
-            <img
-                alt="daisy"
-                src="https://img.daisyui.com/images/stock/photo-1560717789-0ac7c58ac90a.webp"
-            />
-        </div>
-        <div class="diff-item-2" role="img">
-            <img
-                alt="daisy"
-                src="https://img.daisyui.com/images/stock/photo-1560717789-0ac7c58ac90a-blur.webp"
-            />
-        </div>
-        <div class="diff-resizer"></div>
-    </figure>
+<!-- On mobile the house section comes right after the hero, so this slider is for wide screens only. -->
+<div class="hidden lg:block">
+    <FeaturedWork client:media="(min-width: 64rem)" lang={lang} />
 </div>
 </div>
+
+<!-- Scroll-driven 3D house. The 3D code loads only when the section scrolls into view. -->
+<WorksShowcase client:visible lang={lang} />
+<WorksGallery client:visible lang={lang} />
+<BackToTop client:load lang={lang} />

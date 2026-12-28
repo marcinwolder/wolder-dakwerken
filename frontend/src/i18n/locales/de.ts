@@ -57,6 +57,8 @@ const de: Dictionary = {
     "location.city": "Ort",
     "location.country": "Land",
 
+    "map.loadError":
+        "Die Karte konnte nicht geöffnet werden. Versuche es erneut oder gib die Adresse selbst ein.",
     "map.title": "Gebäude auf der Karte markieren",
     "map.hint": "Klicke auf die Karte, um eine Markierung zu setzen.",
     "map.error":
@@ -79,7 +81,6 @@ const de: Dictionary = {
     "summary.email": "E-Mail",
     "summary.preferred": "Bevorzugter Kontakt",
     "summary.repair": "Art der Reparatur",
-    "summary.additional": "Zusätzliche Informationen",
     "summary.location": "Standort des Gebäudes",
 
     "error.required": "Dieses Feld ist erforderlich",
@@ -90,6 +91,33 @@ const de: Dictionary = {
     "error.serviceRequired":
         "Wähle mindestens eine Leistung aus oder beschreibe deine Wünsche",
     "error.zipInvalid": "Ungültiges Format der Postleitzahl",
+
+    "landing.backToTop": "Zurück nach oben",
+    "works.before": "VORHER",
+    "works.after": "NACHHER",
+    "works.showcaseTitle": "WAS ICH AN DEINEM HAUS VERÄNDERE",
+    "works.showcaseHint": "SCROLLE, UM WEITERE ARBEITEN ZU SEHEN",
+    "works.galleryTitle": "MEINE PROJEKTE",
+    "works.all": "ALLE",
+    "works.cat.roof": "DACH",
+    "works.cat.gutters": "DACHRINNEN",
+    "works.cat.windows": "DACHFENSTER",
+    "works.cat.chimney": "SCHORNSTEIN",
+    "works.roof1.title": "Austausch der Dachziegel",
+    "works.roof1.description":
+        "Alte, gerissene Dachziegel durch eine neue Dachdeckung ersetzt.",
+    "works.roof2.title": "Neue Dachdeckung",
+    "works.roof2.description":
+        "Das ganze Dach durch ein neues, dichtes und langlebiges ersetzt.",
+    "works.gutters1.title": "Neue Dachrinnen",
+    "works.gutters1.description":
+        "Verschlissene Dachrinnen samt Fallrohren durch neue ersetzt.",
+    "works.windows1.title": "Austausch der Dachfenster",
+    "works.windows1.description":
+        "Neue Dachfenster mit Eindeckrahmen, warm und dicht.",
+    "works.chimney1.title": "Schornstein und Anschlüsse",
+    "works.chimney1.description":
+        "Ein reparierter Schornstein und neue Blechanschlüsse rundherum.",
 };
 
 export default de;
