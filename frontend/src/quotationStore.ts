@@ -31,7 +31,7 @@ export const redirectToSection = (sectionNumber: number) => {
     $maxSection.set(Math.max($maxSection.get(), target));
     writeStepToUrl(target, false);
     $currentSection.set(target);
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: "instant" });
 };
 
 // Syncs the store with the URL (initial load and browser back/forward buttons).

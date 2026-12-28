@@ -90,6 +90,33 @@ const nl: Dictionary = {
     "error.serviceRequired":
         "Kies minstens één dienst of beschrijf je wensen",
     "error.zipInvalid": "Ongeldig formaat van de postcode",
+
+    "landing.backToTop": "Terug naar boven",
+    "works.before": "VOOR",
+    "works.after": "NA",
+    "works.showcaseTitle": "WAT IK AAN JOUW HUIS VERANDER",
+    "works.showcaseHint": "SCROLL OM MEER WERK TE ZIEN",
+    "works.galleryTitle": "MIJN PROJECTEN",
+    "works.all": "ALLES",
+    "works.cat.roof": "DAK",
+    "works.cat.gutters": "GOTEN",
+    "works.cat.windows": "DAKRAMEN",
+    "works.cat.chimney": "SCHOORSTEEN",
+    "works.roof1.title": "Dakpannen vervangen",
+    "works.roof1.description":
+        "Oude, gebarsten dakpannen vervangen door een nieuwe dakbedekking.",
+    "works.roof2.title": "Nieuwe dakbedekking",
+    "works.roof2.description":
+        "Het hele dak vervangen door een nieuw, dicht en duurzaam dak.",
+    "works.gutters1.title": "Nieuwe goten",
+    "works.gutters1.description":
+        "Versleten goten vervangen door nieuwe, samen met de regenpijpen.",
+    "works.windows1.title": "Dakramen vervangen",
+    "works.windows1.description":
+        "Nieuwe dakramen met gootstukken, warm en dicht.",
+    "works.chimney1.title": "Schoorsteen en afwerking",
+    "works.chimney1.description":
+        "Een herstelde schoorsteen en nieuwe zinken afwerking eromheen.",
 };
 
 export default nl;

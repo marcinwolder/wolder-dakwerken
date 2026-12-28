@@ -37,10 +37,10 @@ function Content() {
                 </a>
             </div>
             <div className="flex flex-col items-center m-8 lg:hidden">
-                <span className="flex gap-4 items-center mb-4">
+                <a href="#showcase" className="flex gap-4 items-center p-4">
                     {t("landing.seeWork")}
                     <FaAnglesDown className="animate-bounce" />
-                </span>
+                </a>
             </div>
         </div>
     );

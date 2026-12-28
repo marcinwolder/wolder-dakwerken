@@ -89,6 +89,33 @@ const en: Dictionary = {
     "error.serviceRequired":
         "Select at least one service or describe your needs",
     "error.zipInvalid": "Invalid postal code format",
+
+    "landing.backToTop": "Back to top",
+    "works.before": "BEFORE",
+    "works.after": "AFTER",
+    "works.showcaseTitle": "WHAT I CHANGE IN YOUR HOUSE",
+    "works.showcaseHint": "SCROLL TO SEE MORE WORK",
+    "works.galleryTitle": "MY PROJECTS",
+    "works.all": "ALL",
+    "works.cat.roof": "ROOF",
+    "works.cat.gutters": "GUTTERS",
+    "works.cat.windows": "ROOF WINDOWS",
+    "works.cat.chimney": "CHIMNEY",
+    "works.roof1.title": "Roof tile replacement",
+    "works.roof1.description":
+        "Old, cracked tiles replaced with a new roof covering.",
+    "works.roof2.title": "New roof covering",
+    "works.roof2.description":
+        "The whole roof replaced with a new, tight and durable one.",
+    "works.gutters1.title": "New gutters",
+    "works.gutters1.description":
+        "Worn-out gutters replaced with new ones, together with the downpipes.",
+    "works.windows1.title": "Roof window replacement",
+    "works.windows1.description":
+        "New roof windows with flashing, warm and tight.",
+    "works.chimney1.title": "Chimney and flashings",
+    "works.chimney1.description":
+        "A repaired chimney and new metal flashings around it.",
 };
 
 export default en;

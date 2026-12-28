@@ -87,6 +87,33 @@ const pl = {
     "error.serviceRequired":
         "Wybierz przynajmniej jedną usługę lub opisz swoje potrzeby",
     "error.zipInvalid": "Niepoprawny format kodu pocztowego",
+
+    "landing.backToTop": "Wróć na górę",
+    "works.before": "PRZED",
+    "works.after": "PO",
+    "works.showcaseTitle": "CO ZMIENIAM W TWOIM DOMU",
+    "works.showcaseHint": "PRZEWIJAJ, ŻEBY ZOBACZYĆ KOLEJNE PRACE",
+    "works.galleryTitle": "MOJE REALIZACJE",
+    "works.all": "WSZYSTKIE",
+    "works.cat.roof": "DACH",
+    "works.cat.gutters": "RYNNY",
+    "works.cat.windows": "OKNA DACHOWE",
+    "works.cat.chimney": "KOMIN",
+    "works.roof1.title": "Wymiana dachówek",
+    "works.roof1.description":
+        "Stare, popękane dachówki zastąpione nowym pokryciem.",
+    "works.roof2.title": "Nowe pokrycie dachu",
+    "works.roof2.description":
+        "Cały dach wymieniony na nowy, szczelny i trwały.",
+    "works.gutters1.title": "Nowe rynny",
+    "works.gutters1.description":
+        "Zniszczone rynny wymienione na nowe razem z rurami spustowymi.",
+    "works.windows1.title": "Wymiana okien dachowych",
+    "works.windows1.description":
+        "Nowe okna dachowe z obróbką, ciepłe i szczelne.",
+    "works.chimney1.title": "Komin i obróbki",
+    "works.chimney1.description":
+        "Naprawiony komin i nowe obróbki blacharskie wokół niego.",
 } as const;
 
 export type TranslationKey = keyof typeof pl;
